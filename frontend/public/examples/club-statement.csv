@@ -1,0 +1,10 @@
+Date,Description,Amount,Counterparty,Reference,Currency
+11/07/2026,Alumni sponsorship,"1,730.00",Alumni Association,DEP-908,USD
+11/07/2026,Circuit boards,-713.10,Campus Electronics,POS-701,USD
+11/08/2026,Circuit boards,-712.10,Campus Electronics,POS-702,USD
+11/12/2026,Fall dues,30.00,maya@example.test,DUES-011,USD
+11/12/2026,Fall dues,30.00,maya@example.test,DUES-012,USD
+11/15/2026,Van rental,-410.00,maya@example.test,RENT-01,USD
+11/16/2026,Workshop snacks,-48.60,Union Cafe,POS-711,USD
+11/16/2026,Workshop snacks,-48.60,Union Cafe,POS-711,USD
+11/31/2026,Incorrect date,10.00,Refund,ERR-1,USD

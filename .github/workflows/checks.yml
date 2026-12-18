@@ -1,0 +1,127 @@
+name: Talli checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      target:
+        type: choice
+        options: [staging, production]
+        description: Publish a checked image for manual deployment
+        required: true
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: ci-disposable
+          POSTGRES_DB: talli
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ci-disposable
+      DB_URL: jdbc:postgresql://127.0.0.1:5432/talli
+      RECOVERY_TEST_DB: jdbc:postgresql://127.0.0.1:5432/postgres
+      OIDC_CLIENT_ID: demo
+      OIDC_CLIENT_SECRET: local
+      OIDC_ISSUER: http://127.0.0.1:9099
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: mvn -B clean verify
+        working-directory: backend
+      - run: npm ci && npm run lint && npm run typecheck && npm test && npm run build
+        working-directory: frontend
+      - name: Authenticated integration tests
+        run: |
+          node dev/issuer.mjs &
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 "$OIDC_ISSUER/.well-known/openid-configuration" >/dev/null
+          java -jar backend/target/talli-*.jar &
+          curl -fsS --retry 60 --retry-all-errors --retry-delay 1 http://127.0.0.1:8093/api/v1/health
+          cd frontend
+          npm run dev &
+          curl -fsS --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:5187/ >/dev/null
+          for suite in finance budgets imports race allocations access reports; do node "e2e/$suite.mjs"; done
+          npx playwright install --with-deps chromium
+          node e2e/status.mjs
+  infrastructure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.12.2
+      - working-directory: infrastructure/terraform
+        run: |
+          terraform fmt -check
+          terraform init -backend=false -lockfile=readonly
+          terraform validate
+          terraform test
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: secret,vuln
+          severity: HIGH,CRITICAL
+          exit-code: '1'
+      - run: docker build -t talli:checked .
+      - uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: talli:checked
+          scanners: vuln,secret
+          severity: HIGH,CRITICAL
+          exit-code: '1'
+      - if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        run: docker save talli:checked | gzip > /tmp/image.tar.gz
+      - if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: checked-image
+          path: /tmp/image.tar.gz
+          retention-days: 1
+  publish:
+    needs: [verify, infrastructure, scan]
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.target }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-image
+      - run: docker load < image.tar.gz
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.PUBLISH_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - env:
+          REPO: ${{ vars.ECR_REPOSITORY_URI }}
+        run: |
+          aws ecr get-login-password | docker login --username AWS --password-stdin "${REPO%%/*}"
+          docker tag talli:checked "$REPO:$GITHUB_SHA"
+          docker push "$REPO:$GITHUB_SHA"

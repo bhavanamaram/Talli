@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:17.12
+    environment:
+      POSTGRES_DB: talli
+      POSTGRES_USER: talli
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "talli", "-d", "talli"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  data:
