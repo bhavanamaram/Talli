@@ -1,12 +1,12 @@
 @import "tailwindcss";
 :root {
   font-family: "Inter Variable", sans-serif;
-  color: #18251f;
-  background: #f7f8f5;
+  color: #18202f;
+  background: #ffffff;
   font-size: 15px;
-  --forest: #15382b;
-  --mint: #d4f7b9;
-  --border: 1px solid #dfe6e0;
+  --navy: #193572;
+  --ice: #dce7ff;
+  --border: 1px solid #e1e5eb;
 }
 button,
 a,
@@ -36,7 +36,7 @@ button,
   font-size: 14px;
 }
 button:hover {
-  background: #e2ebe4;
+  background: #eef3ff;
 }
 button:disabled {
   opacity: 0.55;
@@ -50,12 +50,12 @@ svg {
   height: 18px;
 }
 .primary {
-  background: #28694f;
+  background: #254fc9;
   color: white;
   min-height: 44px;
 }
 .primary:hover {
-  background: var(--forest);
+  background: var(--navy);
 }
 .login,
 .shell {
@@ -64,10 +64,9 @@ svg {
   grid-template-columns: 1fr 1fr;
 }
 .login section,
-aside,
 header {
-  background: var(--forest);
-  color: white;
+  background: #eef3ff;
+  color: #18202f;
 }
 .login section {
   display: flex;
@@ -86,7 +85,7 @@ header {
 }
 .logo svg,
 em {
-  color: var(--mint);
+  color: #254fc9;
   font-style: normal;
 }
 h1,
@@ -103,12 +102,13 @@ h2 {
   font-size: 28px;
 }
 p {
-  color: #56665e;
+  color: #586578;
   line-height: 1.65;
   margin: 16px 0;
 }
 .login section p {
-  color: #d9e8df;
+  color: #465675;
+  max-width: 78%;
   font-size: 18px;
 }
 .login img {
@@ -140,7 +140,7 @@ dialog .primary {
 }
 small {
   font-size: 13px;
-  color: #56665e;
+  color: #586578;
 }
 article small {
   justify-content: center;
@@ -150,8 +150,8 @@ article small {
 .pill {
   display: inline-grid;
   place-items: center;
-  background: #def2da;
-  color: #184c32;
+  background: #eef3ff;
+  color: #254fc9;
   border-radius: 50%;
   width: 40px;
   height: 40px;
@@ -169,74 +169,136 @@ article small {
   height: 30px;
 }
 .shell {
-  grid-template-columns: 265px minmax(0, 1fr);
+  display: block;
+  background: white;
 }
-aside {
-  padding: 28px 20px;
+.shell aside {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 22px max(4vw, calc((100vw - 1140px) / 2)) 0;
+  background: #f7f8fa;
+  color: #18202f;
+  box-shadow: inset 0 -1px #e1e5eb;
 }
-aside button {
-  justify-content: start;
-  color: #deeee5;
-  width: 100%;
+.shell aside:not(:has(nav)) {
+  padding-bottom: 20px;
 }
-aside button:hover,
+.logo svg,
+em {
+  color: #254fc9;
+}
+.shell .logo {
+  margin: 0;
+  gap: 7px;
+}
 .switch {
-  background: #254a3a;
-}
-aside .active {
-  background: var(--mint);
-  color: var(--forest);
-}
-aside .logo {
-  margin: 0 12px 27px;
-}
-.switch {
-  padding: 0 12px;
-  border: 1px solid #486957;
-  border-radius: 10px;
   position: relative;
+  min-width: 0;
+  width: min(230px, 24vw);
+  border-left: var(--border);
+  padding-left: 16px;
 }
 .switch svg {
   position: absolute;
   pointer-events: none;
 }
 .switch svg:last-child {
-  right: 12px;
+  right: 4px;
 }
 .switch select {
   appearance: none;
-  padding: 14px 25px;
+  padding: 10px 26px;
   width: 100%;
   text-overflow: ellipsis;
   border: none;
   background: transparent;
-  color: white;
+  font-weight: 600;
 }
-option {
-  color: #18251f;
-  background: white;
-}
-nav,
-footer {
-  border-top: 1px solid #456454;
-  margin-top: 18px;
-  padding-top: 20px;
-}
-footer {
-  margin-top: auto;
-  overflow-wrap: anywhere;
-}
-footer span,
-footer strong {
-  display: block;
-  padding: 4px 14px;
+.shell footer {
+  display: flex;
+  margin-left: auto;
+  align-items: center;
+  gap: 12px;
   font-size: 13px;
+  color: #586578;
+}
+footer span {
+  max-width: 17vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 footer strong {
-  color: var(--mint);
+  color: #254fc9;
+  font-size: 12px;
+}
+.shell aside button {
+  padding: 10px;
+  white-space: nowrap;
+  font-size: 13px;
+  color: #445166;
+  gap: 7px;
+}
+.shell nav {
+  order: 5;
+  display: flex;
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  justify-content: space-between;
+}
+.shell nav button {
+  flex: none;
+  border: 1px solid transparent;
+  border-radius: 10px 10px 0 0;
+  padding: 14px 10px;
+}
+.shell nav button.active {
+  background: white;
+  color: #254fc9;
+  border: var(--border);
+  border-bottom-color: white;
+}
+@media (max-width: 1050px) {
+  footer span {
+    display: none;
+  }
+  .shell aside {
+    gap: 8px;
+  }
+}
+@media (max-width: 760px) {
+  .shell aside {
+    padding: 12px 14px 0;
+  }
+  .shell .logo {
+    font-size: 22px;
+  }
+  .shell .logo svg {
+    width: 26px;
+  }
+  .shell aside > button {
+    margin-left: auto;
+  }
+  .switch {
+    order: 3;
+    flex: 1;
+    padding: 0;
+    border: none;
+  }
+  .shell footer {
+    order: 4;
+    gap: 4px;
+  }
+  footer strong {
+    font-size: 0;
+  }
+  footer strong::after {
+    content: "Demo";
+    font-size: 12px;
+  }
 }
 main {
   padding: clamp(24px, 5vw, 80px);
@@ -269,7 +331,7 @@ header div {
 header small {
   font-weight: 650;
   letter-spacing: 2px;
-  color: var(--mint);
+  color: #254fc9;
   font-size: 11px;
 }
 header h2 {
@@ -321,7 +383,7 @@ b {
 }
 .actions button {
   padding: 10px;
-  color: #506658;
+  color: #586578;
 }
 input,
 select {
@@ -353,7 +415,7 @@ dialog,
   width: 100%;
 }
 dialog::backdrop {
-  background: #0c241d80;
+  background: #18202f80;
 }
 dialog .heading {
   margin-top: 0;
@@ -362,7 +424,7 @@ dialog .heading {
   color: #a02828;
 }
 [role="status"] {
-  color: #28694f;
+  color: #254fc9;
 }
 @media (max-width: 760px) {
   .login,
@@ -390,46 +452,6 @@ dialog .heading {
   }
   .login main {
     padding-block: 50px;
-  }
-  aside {
-    padding: 15px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-  }
-  aside .logo,
-  nav,
-  footer {
-    margin: 0;
-    padding: 0;
-  }
-  .switch,
-  footer {
-    grid-column: 1/-1;
-  }
-  nav,
-  footer {
-    display: flex;
-    flex-wrap: wrap;
-    border: none;
-  }
-  aside button {
-    width: auto;
-    padding: 9px;
-    font-size: 13px;
-    gap: 5px;
-  }
-  nav {
-    grid-column: 1/-1;
-    grid-row: 4;
-  }
-  footer button {
-    margin-left: auto;
-  }
-  footer span,
-  footer strong {
-    padding: 3px;
-    font-size: 12px;
   }
   main {
     padding: 18px;
@@ -459,46 +481,6 @@ dialog .heading {
   }
 }
 @media (max-width: 760px) {
-  aside {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 6px;
-    padding: 10px 15px;
-  }
-  aside .logo {
-    font-size: 23px;
-  }
-  aside .logo svg {
-    width: 26px;
-  }
-  aside > button {
-    grid-column: 2;
-    grid-row: 1;
-  }
-  .switch select {
-    padding-block: 10px;
-  }
-  footer {
-    gap: 3px;
-    align-items: center;
-  }
-  footer button {
-    padding: 4px;
-    font-size: 12px;
-  }
-  footer strong {
-    font-size: 0;
-  }
-  footer strong::before {
-    content: "Demo";
-    font-size: 12px;
-  }
-  footer span {
-    max-width: 50%;
-    font-size: 11px;
-  }
-  nav {
-    grid-row: 3;
-  }
   .shell header {
     min-height: 130px;
   }
@@ -513,17 +495,10 @@ dialog .heading {
     max-width: 100%;
   }
 }
-.shell {
-  grid-template-columns: 238px minmax(0, 1fr);
-}
 .shell main {
-  padding: clamp(20px, 3.2vw, 54px);
-}
-.shell aside {
-  padding: 26px 15px;
-}
-.shell nav button {
-  margin-bottom: 5px;
+  max-width: 1140px;
+  width: 92%;
+  padding: 40px 0;
 }
 .finance {
   font-variant-numeric: tabular-nums;
@@ -533,7 +508,7 @@ dialog .heading {
   overflow-wrap: anywhere;
 }
 .finance h2 {
-  font-size: 29px;
+  font-size: 38px;
 }
 .finance h3 {
   font-size: 18px;
@@ -569,7 +544,7 @@ dialog .heading {
 .finance .tools button,
 .finance .tools a,
 .finance .tile .spread button {
-  color: #236548;
+  color: #254fc9;
   padding: 8px 10px;
   font-weight: 560;
   font-size: 14px;
@@ -579,7 +554,7 @@ dialog .heading {
   background: white;
 }
 .finance .tools button:hover {
-  background: #e4f1e8;
+  background: #eef3ff;
 }
 .finance .tools input,
 .finance .tools select {
@@ -593,14 +568,14 @@ dialog .heading {
   gap: 8px;
 }
 .dates label {
-  color: #55665d;
+  color: #586578;
   font-size: 12px;
 }
 .dates input,
 .dates select {
   height: 36px;
   font-size: 13px;
-  color: #213c30;
+  color: #18202f;
   padding: 6px;
 }
 .metrics,
@@ -617,12 +592,12 @@ dialog .heading {
   min-width: 0;
 }
 .metrics .tile:first-child {
-  background: #15382b;
-  color: white;
-  border-color: #15382b;
+  background: #eef3ff;
+  color: #18202f;
+  border-color: #eef3ff;
 }
 .metrics .tile:first-child small {
-  color: #d4f7b9;
+  color: #254fc9;
 }
 .metrics strong {
   display: block;
@@ -646,7 +621,7 @@ dialog .heading {
   background: repeating-linear-gradient(
     to top,
     transparent 0 44px,
-    #e9eeeb 44px 45px
+    #e1e5eb 44px 45px
   );
   background-position: 0 -30px;
 }
@@ -668,7 +643,7 @@ dialog .heading {
   width: 29%;
   max-width: 31px;
   border-radius: 5px 5px 0 0;
-  background: #28694f;
+  background: #254fc9;
 }
 .tile i {
   width: 10px;
@@ -676,7 +651,7 @@ dialog .heading {
   border-radius: 3px;
 }
 .tile .expense {
-  background: #a4c9a7;
+  background: #aebfdd;
 }
 .chart small {
   margin-top: 10px;
@@ -701,7 +676,7 @@ dialog .heading {
 .records .avatar {
   width: 34px;
   height: 34px;
-  background: #eff4ee;
+  background: #f6f8fb;
 }
 .positive {
   color: #247a52;
@@ -743,7 +718,7 @@ dialog .heading {
   margin: 22px 0 10px;
 }
 .meter span {
-  background: #28694f;
+  background: #254fc9;
   flex-shrink: 0;
 }
 .meter span + span {
@@ -758,9 +733,6 @@ dialog .heading {
   }
 }
 @media (max-width: 760px) {
-  .shell aside {
-    padding: 12px 15px;
-  }
   .shell nav {
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -773,7 +745,7 @@ dialog .heading {
     flex: none;
   }
   .shell main {
-    padding: 18px 13px;
+    padding: 22px 0;
   }
   .finance {
     gap: 14px;
@@ -818,10 +790,10 @@ dialog .heading {
   }
 }
 .finance .tools button[aria-pressed="true"] {
-  background: #15382b;
+  background: #193572;
   color: white;
 }
 .finance .tile > details > summary {
   font-size: 13px;
-  color: #28694f;
+  color: #254fc9;
 }

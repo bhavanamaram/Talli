@@ -59,6 +59,12 @@ jobs:
           for suite in finance budgets imports race allocations access reports; do node "e2e/$suite.mjs"; done
           npx playwright install --with-deps chromium
           node e2e/status.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo-screens
+          path: frontend/screenshots/*.jpg
+          retention-days: 7
   infrastructure:
     runs-on: ubuntu-latest
     steps:

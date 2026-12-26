@@ -87,6 +87,11 @@ function App() {
     [modal, open] = useState(""),
     [link, share] = useState(""),
     [notice, notify] = useState("");
+  useEffect(() => {
+    document
+      .querySelector("nav .active")
+      ?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [tab, id]);
   const org = me?.organizations.find((o) => o.id === id),
     owner = org?.role === "OWNER",
     base = "/organizations/" + id;
@@ -173,7 +178,10 @@ function App() {
               <br />
               <em>accounted for.</em>
             </h1>
-            <p>Less admin. More impact.</p>
+            <p>
+              Track dues, review expenses and hand over the books when your club
+              changes officers.
+            </p>
           </div>
           <img alt="" src="/campus.svg" />
         </section>
@@ -186,7 +194,7 @@ function App() {
             <p>
               {token
                 ? "Use the email address your invitation was sent to."
-                : "Sign in or create an account to manage your student organization’s finances."}
+                : "Sign in or create an account to open your club’s workspace."}
             </p>
             {location.search.includes("failed") && (
               <p role="alert">Sign-in failed. Please try again.</p>
@@ -354,6 +362,11 @@ function App() {
             {(owner ? ["Members", "Invitations"] : ["Membership"]).map((t) => (
               <button
                 key={t}
+                aria-current={
+                  tab === t || (!owner && tab === "Members")
+                    ? "page"
+                    : undefined
+                }
                 className={
                   (!owner && tab === "Members") || tab === t ? "active" : ""
                 }

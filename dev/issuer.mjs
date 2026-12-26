@@ -48,12 +48,12 @@ createServer(async (req, res) => {
     if (!accounts.includes(sub)) {
       res.setHeader("Content-Type", "text/html; charset=utf-8");
       return res.end(
-        '<body style="margin:12vh auto;max-width:460px;font:18px system-ui;background:#15382b;color:white"><h1>Talli · Demo</h1>Choose a fictional account to continue.' +
+        '<body style="margin:12vh auto;padding:20px;max-width:460px;font:16px system-ui;background:#f7f8fa;color:#18202f"><h1>Talli · Demo</h1>Choose a fictional account to continue.' +
           accounts
             .map((a) => {
               q.set("account", a);
               return (
-                '<p><a style="display:block;padding:18px;background:#d4f7b9;color:#15382b;border-radius:10px" href="?' +
+                '<p><a style="display:block;padding:18px;background:white;border:1px solid #dae1ee;color:#254fc9;text-decoration:none;font-weight:600;border-radius:10px" href="?' +
                 q.toString() +
                 '">' +
                 a +

@@ -14,3 +14,4 @@ coverage/
 *.tfplan
 *.tfbackend
 crash.log
+frontend/screenshots/
