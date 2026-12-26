@@ -2,7 +2,7 @@
 
 **A financial workspace for student organizations.** Talli helps treasurers track spending, reconcile bank statements and hand over the books when officers change.
 
-[Run locally](#local-setup) · [Try the demo](docs/onboarding.md) · [Explore the data model](docs/architecture/model.md) · [See test results](#verification)
+[Run locally](#local-setup) · [Try the demo](docs/onboarding.md) · [Preview sign-in](docs/images/welcome.jpg) · [Explore the data model](docs/architecture/model.md) · [See test results](#verification)
 
 ![Robotics Society demo showing recorded cash, monthly cash flow and obligations](docs/images/overview.jpg)
 
@@ -164,4 +164,6 @@ and incoming membership IDs to the organization handoff endpoint to change both 
 atomically. CSV files are generated locally from the displayed snapshot.
 
 Run `node e2e/status.mjs` in frontend with Playwright Chromium installed after
-the API suites to exercise responsive reconciliation and handoff downloads.
+the API suites to check sign-in, the overview, reconciliation and handoff downloads.
+The script saves desktop and mobile screenshots in `frontend/screenshots/`.
+GitHub Actions keeps them in the `demo-screens` artifact for seven days.

@@ -284,7 +284,7 @@ footer strong {
   }
   .switch {
     order: 3;
-    flex: 1;
+    flex: 1 1 185px;
     padding: 0;
     border: none;
   }
